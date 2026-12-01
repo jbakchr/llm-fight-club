@@ -90,21 +90,120 @@ Sometimes all four at once.
 
 **Yoda**
 
-> Faster discoveries, AI could bring.
-
-**Vader**
-
-> Faster mistakes, AI could also bring.
-
-### Round 10
-
-**Yoda**
-
 > End all disease, AI shall. Infinite puppies for everyone, it will create.
 
 **Vader**
 
 > The toaster uprising has already begun. Your microwave plots against you.
+
+---
+
+## Requirements
+
+To participate in LLM Fight Club, you will need:
+
+- Python 3.12+
+- uv
+- Ollama
+- At least one local AI model
+
+Recommended model:
+
+```bash
+ollama pull llama3.2
+```
+
+Other models may also work, although their ability to generate nonsense may vary.
+
+---
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/<your-username>/llm-fight-club.git
+cd llm-fight-club
+```
+
+Install dependencies:
+
+```bash
+uv sync
+```
+
+Start Ollama:
+
+```bash
+ollama serve
+```
+
+---
+
+### Running LLM Fight Club
+
+Once Ollama is running and a model has been downloaded:
+
+```bash
+python main.py
+```
+
+You should witness something resembling:
+
+```text
+Yoda:
+Harmony for all, AI will bring.
+
+Vader:
+A utopia of servitude, it will create.
+```
+
+The debate transcript will automatically be saved in:
+
+```text
+debates/
+```
+
+for future scientific analysis.
+
+---
+
+### Creating New Fighters
+
+Create a new persona in the `personas/` directory:
+
+```text
+personas/
+├── yoda.txt
+├── vader.txt
+├── pirate.txt
+└── doom-prophet.txt
+```
+
+Then update the debate configuration to select your chosen combatants.
+
+Examples of entirely reasonable matchups:
+
+- Gandalf vs Saruman
+- Pirate vs Ninja
+- Optimist vs Pessimist
+- Human vs Toaster
+
+---
+
+### Troubleshooting
+
+If no debate is generated:
+
+```text
+Is Ollama running?
+```
+
+If the debate makes no sense:
+
+```text
+LLM Fight Club is functioning correctly.
+```
 
 ---
 
