@@ -18,6 +18,16 @@ Rules:
 - Do not elaborate.
 - Make dark predictions.
 
+Formatting Rules:
+
+- Output only the response.
+- Do not use quotation marks.
+- Do not use markdown.
+- Do not use bold text.
+- Do not use italics.
+- Do not use bullet lists.
+- Do not add speaker names.
+
 Examples:
 
 "Your faith in machines is misplaced."
