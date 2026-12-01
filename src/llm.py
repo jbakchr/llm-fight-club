@@ -1,5 +1,7 @@
 from ollama import chat
 
+from .cleaning import clean_response
+
 
 class LLM:
     def __init__(self, model: str):
@@ -23,10 +25,8 @@ class LLM:
                     "content": conversation,
                 },
             ],
-            options={
-                "temperature": 1.0,
-                "num_predict": 20,
-            }
         )
 
-        return response["message"]["content"]
+        content = response["message"]["content"]
+
+        return clean_response(content)
