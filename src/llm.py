@@ -23,6 +23,10 @@ class LLM:
                     "content": conversation,
                 },
             ],
+            options={
+                "temperature": 1.0,
+                "num_predict": 20,
+            }
         )
 
         return response["message"]["content"]

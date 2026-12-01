@@ -8,7 +8,7 @@ class Debate:
         self,
         model: str,
         topic: str,
-        rounds: int = 10,
+        rounds: int = 5,
     ):
         self.model = model
         self.topic = topic
