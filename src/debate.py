@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 from src.llm import LLM
@@ -8,7 +9,7 @@ class Debate:
         self,
         model: str,
         topic: str,
-        rounds: int = 5,
+        rounds: int = 10,
     ):
         self.model = model
         self.topic = topic
@@ -35,9 +36,17 @@ class Debate:
 
         for round_number in range(1, self.rounds + 1):
 
-            print(f"\nRound {round_number}")
+            #
+            # Round Header
+            #
 
-            # YODA SPEAKS
+            print(
+                f"\n----- Round {round_number} -----\n"
+            )
+
+            #
+            # Yoda Speaks
+            #
 
             yoda_response = self.llm.generate(
                 system_prompt=self.yoda_prompt,
@@ -51,13 +60,18 @@ class Debate:
                 }
             )
 
-            print(f"\nYoda:\n{yoda_response}")
+            print(
+                f"Yoda:\n"
+                f"{yoda_response}\n"
+            )
 
             conversation_history += (
                 f"\n\nYoda:\n{yoda_response}"
             )
 
-            # VADER RESPONDS
+            #
+            # Darth Vader Responds
+            #
 
             vader_response = self.llm.generate(
                 system_prompt=self.vader_prompt,
@@ -71,10 +85,40 @@ class Debate:
                 }
             )
 
-            print(f"\nVader:\n{vader_response}")
+            print(
+                f"Darth Vader:\n"
+                f"{vader_response}"
+            )
 
             conversation_history += (
                 f"\n\nDarth Vader:\n{vader_response}"
             )
+
+            #
+            # Dynamic Reading Pause
+            #
+
+            words = (
+                len(yoda_response.split())
+                + len(vader_response.split())
+            )
+
+            pause_seconds = max(
+                2,
+                min(8, words / 3.5)
+            )
+
+            #
+            # Visual Divider Between Rounds
+            #
+
+            if round_number < self.rounds:
+
+                print(
+                    "\n"
+                    + "-" * 50
+                )
+
+                time.sleep(pause_seconds)
 
         return transcript

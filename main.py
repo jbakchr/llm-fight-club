@@ -8,8 +8,8 @@ def main():
 
     debate = Debate(
         model="llama3.2",
-        topic=topic,
-        rounds=10,
+        topic="Will AI help humanity?",
+        rounds=5,
     )
 
     transcript = debate.run()
