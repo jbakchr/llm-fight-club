@@ -17,32 +17,31 @@ class Debate:
 
         self.llm = LLM(model)
 
-        self.yoda_prompt = Path(
-            "personas/yoda.txt"
-        ).read_text()
+        self.yoda_prompt = Path("personas/yoda.txt").read_text()
 
-        self.vader_prompt = Path(
-            "personas/vader.txt"
-        ).read_text()
+        self.vader_prompt = Path("personas/vader.txt").read_text()
 
     def run(self):
 
         transcript = []
 
-        conversation_history = (
-            f"Debate Topic: {self.topic}\n\n"
-            "Begin the debate."
-        )
+        conversation_history = f"Debate Topic: {self.topic}\n\n" "Begin the debate."
 
         for round_number in range(1, self.rounds + 1):
+
+            #
+            # Divider between rounds
+            #
+
+            if round_number > 1:
+
+                print("\n" + "-" * 50 + "\n")
 
             #
             # Round Header
             #
 
-            print(
-                f"\n----- Round {round_number} -----\n"
-            )
+            print(f"Round {round_number}\n")
 
             #
             # Yoda Speaks
@@ -60,14 +59,9 @@ class Debate:
                 }
             )
 
-            print(
-                f"Yoda:\n"
-                f"{yoda_response}\n"
-            )
+            print(f"Yoda:\n" f"{yoda_response}\n")
 
-            conversation_history += (
-                f"\n\nYoda:\n{yoda_response}"
-            )
+            conversation_history += f"\n\nYoda:\n{yoda_response}"
 
             #
             # Darth Vader Responds
@@ -85,39 +79,23 @@ class Debate:
                 }
             )
 
-            print(
-                f"Darth Vader:\n"
-                f"{vader_response}"
-            )
+            print(f"Darth Vader:\n" f"{vader_response}\n")
 
-            conversation_history += (
-                f"\n\nDarth Vader:\n{vader_response}"
-            )
+            conversation_history += f"\n\nDarth Vader:\n{vader_response}"
 
             #
             # Dynamic Reading Pause
             #
 
-            words = (
-                len(yoda_response.split())
-                + len(vader_response.split())
-            )
+            words = len(yoda_response.split()) + len(vader_response.split())
 
-            pause_seconds = max(
-                2,
-                min(8, words / 3.5)
-            )
+            pause_seconds = min(15, 5 + words / 3)
 
             #
-            # Visual Divider Between Rounds
+            # Let the reader absorb the insanity
             #
 
             if round_number < self.rounds:
-
-                print(
-                    "\n"
-                    + "-" * 50
-                )
 
                 time.sleep(pause_seconds)
 
