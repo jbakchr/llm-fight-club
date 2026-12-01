@@ -9,7 +9,7 @@ def main():
     debate = Debate(
         model="llama3.2",
         topic=topic,
-        rounds=5,
+        rounds=10,
     )
 
     transcript = debate.run()

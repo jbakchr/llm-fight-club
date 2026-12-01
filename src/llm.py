@@ -1,6 +1,6 @@
 from ollama import chat
 
-from .cleaning import clean_response
+from src.cleaning import clean_response
 
 
 class LLM:
@@ -25,6 +25,16 @@ class LLM:
                     "content": conversation,
                 },
             ],
+            options={
+                # Higher = more creative / weird
+                "temperature": 1.3,
+
+                # Strict output limit
+                "num_predict": 60,
+
+                # Slightly encourages focused output
+                "top_p": 0.95,
+            },
         )
 
         content = response["message"]["content"]
